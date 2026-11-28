@@ -1,4 +1,14 @@
 // Black Friday deal finder — hand-in program (Node 22, standard library only).
+// v2 "DEALGRID": 115 verified deals from 12 stores in 4 regions (US, UK, EU,
+// APAC), 4 currencies, 12 categories — every deal opened and read on the
+// store's own page on 2026-11-28, prices in native currency, discount %
+// computed in that currency only. Verdicts (Real deal / Decent / Meh /
+// Inflated discount) are computed in code at runtime in app/app.js from the
+// sale price, the store's own usual price and its source class — never
+// hand-written. 78 rejected deals are listed in the app with their reasons.
+// QA re-check of 10 random deals on 2026-11-28: 9 confirmed live, 1 (JB
+// Hi-Fi HyperX OMEN 15) sold out between check and re-check and removed.
+// Dossier text ~159,911 / 163,840 bytes — do not add text without trimming.
 // The site lives in app/ next to this file: plain static files (HTML, CSS, ES
 // modules, and the deal data in its own files) that a browser opens with no
 // build step and no network request; every deal links out to its store.

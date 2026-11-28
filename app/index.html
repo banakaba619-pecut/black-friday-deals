@@ -1,22 +1,195 @@
 <!doctype html>
-<html lang="en">
+<html lang="en" data-theme="dark">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Black Friday Deal Finder 2026 — Real deals, checked today</title>
-<meta name="description" content="30 real Black Friday 2026 deals, each found and price-checked on 27 November 2026, with store, store link, sale price, usual price and an honest verdict.">
+<title>DEALGRID — Mission control for Black Friday hunters</title>
+<meta name="description" content="Every Black Friday deal on this page was opened and read on the store's own site on 28 November 2026, with a verdict computed from the verified price.">
 <link rel="stylesheet" href="style.css">
 </head>
 <body>
-<header class="top">
-  <a class="brand" href="#/">BF<span>26</span> Deal Finder</a>
-  <nav><a href="#/">All deals</a><a href="#/method">How prices were checked</a></nav>
+<a class="skip" href="#deals">Skip to deals</a>
+
+<header class="topbar">
+  <a class="brand" href="#/" aria-label="DEALGRID home">
+    <svg class="brand-mark" viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="21" fill="none" stroke="url(#bg1)" stroke-width="3"/><circle cx="24" cy="24" r="13" fill="none" stroke="#22d3ee" stroke-width="2" opacity=".7"/><circle cx="24" cy="24" r="5" fill="#a3e635"/><path d="M24 3v10M24 35v10M3 24h10M35 24h10" stroke="#22d3ee" stroke-width="2"/><defs><linearGradient id="bg1" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#a3e635"/><stop offset="1" stop-color="#22d3ee"/></linearGradient></defs></svg>
+    <span class="brand-name">DEALGRID</span>
+    <span class="brand-tag">mission control for deal hunters</span>
+  </a>
+  <div class="top-actions">
+    <button id="shortlistBtn" class="pill-btn" type="button" aria-pressed="false">Saved <b id="shortlistCount">0</b></button>
+    <button id="themeToggle" class="pill-btn" type="button" aria-label="Switch colour theme">Light</button>
+  </div>
 </header>
-<main id="app" aria-live="polite"></main>
-<footer>
-  <p>Prices checked 27 Nov 2026 (evening WIB) by an agent reading real store and roundup pages. Prices move during Black Friday — re-check at the store before buying. No affiliate links on this page.</p>
-  <p>Black Friday Deal Finder — built for make.fun's “Build the best real Black Friday deal finder” bounty.</p>
+
+<section class="hero" aria-labelledby="heroTitle">
+  <div class="hero-copy">
+    <p class="eyebrow">Black Friday 2026 · verified 28 November</p>
+    <h1 id="heroTitle">Every deal here was <span class="grad">opened and read</span> on the store's own page.</h1>
+    <p class="hero-sub">No copied roundups, no guessed prices, no hand-written percentages. The verdict on each card is computed in code from the price the store showed — and the deals we caught lying are on display too.</p>
+    <div class="command" role="search">
+      <label for="search">Search deals</label>
+      <input id="search" type="search" autocomplete="off" placeholder="Search deals, stores, categories…">
+      <kbd>/</kbd>
+      <div id="recentSearches" class="recent" hidden></div>
+    </div>
+    <p class="hero-note">Prices in native currency. Discounts computed in that currency only. <span id="lastCheck"></span></p>
+  </div>
+  <dl class="stats" id="stats" aria-label="Verified numbers">
+    <div><dt>Verified deals</dt><dd data-stat="deals">0</dd></div>
+    <div><dt>Stores</dt><dd data-stat="stores">0</dd></div>
+    <div><dt>Regions</dt><dd data-stat="regions">0</dd></div>
+    <div><dt>Real deals</dt><dd data-stat="real">0</dd></div>
+    <div><dt>Avg verified discount</dt><dd data-stat="avgdisc">0%</dd></div>
+    <div><dt>Deals rejected</dt><dd data-stat="rejected">0</dd></div>
+  </dl>
+  <div class="ticker" aria-label="Market pulse: best verified deals">
+    <span class="ticker-label">Market pulse</span>
+    <div class="ticker-viewport"><div class="ticker-track" id="ticker"></div></div>
+    <button id="tickerPause" class="ticker-pause" type="button" aria-pressed="false" aria-label="Pause ticker">Pause</button>
+  </div>
+</section>
+
+<nav class="section-nav" aria-label="Sections">
+  <a href="#charts">Charts</a><a href="#deals">Deals</a><a href="#method">Method</a><a href="#rejected">Rejected</a>
+  <span class="nav-meta" id="navMeta"></span>
+</nav>
+
+<section class="charts" id="charts" aria-labelledby="chartsTitle">
+  <h2 id="chartsTitle"><span class="num">01</span> The board</h2>
+  <div class="chart-grid">
+    <figure class="panel chart" id="donutPanel">
+      <figcaption>Verdict donut — click a slice to filter</figcaption>
+      <div id="donut" role="img" aria-label="Verdict donut chart"></div>
+      <div class="chart-alt" id="donutAlt"></div>
+    </figure>
+    <figure class="panel chart" id="histPanel">
+      <figcaption>Discount distribution</figcaption>
+      <div id="hist" role="img" aria-label="Discount distribution histogram"></div>
+      <div class="chart-alt" id="histAlt"></div>
+    </figure>
+    <figure class="panel chart" id="storePanel">
+      <figcaption>Store leaderboard — average verified discount</figcaption>
+      <div id="storeBars" role="img" aria-label="Store leaderboard bar chart"></div>
+      <div class="chart-alt" id="storeAlt"></div>
+    </figure>
+    <figure class="panel chart" id="catPanel">
+      <figcaption>Categories — bubble size is deal count</figcaption>
+      <div id="catBubbles" role="img" aria-label="Category bubble chart"></div>
+      <div class="chart-alt" id="catAlt"></div>
+    </figure>
+    <figure class="panel chart wide" id="mapPanel">
+      <figcaption>Where the deals are — stylised regions, click to filter</figcaption>
+      <div id="regionMap" role="img" aria-label="Region map"></div>
+      <div class="chart-alt" id="mapAlt"></div>
+    </figure>
+  </div>
+</section>
+
+<main id="deals" class="deals" aria-labelledby="dealsTitle">
+  <div class="deals-head">
+    <h2 id="dealsTitle"><span class="num">02</span> The deals <span class="count" id="resultCount"></span></h2>
+    <div class="view-switch" role="group" aria-label="Layout">
+      <button type="button" id="viewGridBtn" aria-pressed="true">Grid</button>
+      <button type="button" id="viewTableBtn" aria-pressed="false">Table</button>
+      <button type="button" id="viewSpotBtn" aria-pressed="false">Best of</button>
+    </div>
+  </div>
+
+  <div class="layout">
+    <aside class="filters panel" id="filters" aria-label="Filters">
+      <div class="filters-head"><h3>Filters</h3><button type="button" id="resetFilters">Reset all</button></div>
+      <div class="f-group"><h4>Category</h4><div class="chips" id="catChips"></div></div>
+      <div class="f-group"><h4>Store</h4>
+        <input id="storeSearch" type="search" placeholder="Filter stores…" aria-label="Filter stores">
+        <div class="store-list" id="storeList"></div>
+      </div>
+      <div class="f-group"><h4>Region</h4><select id="regionSel" aria-label="Region"><option value="">All regions</option></select></div>
+      <div class="f-group"><h4>Currency</h4><select id="currencySel" aria-label="Currency"><option value="">All currencies</option></select></div>
+      <div class="f-group"><h4>Minimum discount</h4>
+        <input id="discSlider" type="range" min="0" max="60" step="5" value="0" aria-label="Minimum discount percent">
+        <output id="discVal" for="discSlider">Any discount</output>
+      </div>
+      <div class="f-group"><h4>Max price <span class="hint" id="priceHint">(pick one currency first)</span></h4>
+        <input id="maxPrice" type="range" min="0" max="3000" step="10" value="3000" aria-label="Maximum price" disabled>
+        <output id="maxPriceVal" for="maxPrice">Any price</output>
+      </div>
+      <div class="f-group"><h4>Verdict</h4><div class="chips" id="verdictToggles"></div></div>
+      <div class="f-group"><h4>Freshness</h4>
+        <select id="ageSel" aria-label="Checked within"><option value="">Any age</option><option value="6">Checked in the last 6 hours</option><option value="24">Checked in the last 24 hours</option><option value="72">Checked in the last 3 days</option></select>
+      </div>
+      <label class="saved-only"><input type="checkbox" id="savedOnly"> Saved deals only</label>
+    </aside>
+
+    <div class="results">
+      <div class="pills" id="activePills" aria-live="polite"></div>
+      <div id="grid" class="grid" role="list"></div>
+      <div id="tableWrap" class="table-wrap" hidden>
+        <table id="dealTable">
+          <thead><tr>
+            <th><button type="button" data-sort="name">Product</button></th>
+            <th><button type="button" data-sort="store">Store</button></th>
+            <th><button type="button" data-sort="sale">Sale</button></th>
+            <th><button type="button" data-sort="disc">Discount</button></th>
+            <th><button type="button" data-sort="verdict">Verdict</button></th>
+            <th>Checked</th>
+          </tr></thead>
+          <tbody id="dealTableBody"></tbody>
+        </table>
+      </div>
+      <div id="spotWrap" class="spot" hidden>
+        <button type="button" class="spot-nav" id="spotPrev" aria-label="Previous spotlight deal">‹</button>
+        <div id="spotCard" class="spot-card"></div>
+        <button type="button" class="spot-nav" id="spotNext" aria-label="Next spotlight deal">›</button>
+        <p class="spot-pos" id="spotPos"></p>
+      </div>
+      <p class="empty" id="emptyMsg" hidden>No deals match these filters. Try widening the net — or check the rejected list below for what we threw out.</p>
+    </div>
+  </div>
+</main>
+
+<section class="method panel" id="method" aria-labelledby="methodTitle">
+  <h2 id="methodTitle"><span class="num">03</span> Method — how a deal earns its verdict</h2>
+  <ol class="steps">
+    <li><b>Find</b><span>Search the store's own Black Friday pages and listings.</span></li>
+    <li><b>Open</b><span>Open the store product page and read it. If the page will not show a price, the deal dies here.</span></li>
+    <li><b>Record</b><span>Sale price, the store's own usual price, its source, and the exact check time (ISO 8601).</span></li>
+    <li><b>Score</b><span>Code computes the discount in the native currency and the verdict — no hand-written percentages.</span></li>
+    <li><b>Show</b><span>Every deal carries its evidence, its check time and its verdict reason. Rejected ones stay visible below.</span></li>
+  </ol>
+  <div class="method-notes" id="methodNotes"></div>
+</section>
+
+<section class="rejected panel" id="rejected" aria-labelledby="rejectedTitle">
+  <h2 id="rejectedTitle"><span class="num">04</span> The trophy case — discounts we caught <span class="count" id="rejectedCount"></span></h2>
+  <p>These are the deals that did not make the board: padded was-prices, expired offers, out-of-stock listings, pages that would not show a price, and near-duplicates. Kept here on purpose — a finder that hides its rejections is just an advert.</p>
+  <ul class="reject-list" id="rejectList"></ul>
+</section>
+
+<div class="compare" id="compareTray" hidden>
+  <b>Compare <span id="compareCount">0</span>/3</b>
+  <div class="compare-list" id="compareList"></div>
+  <button type="button" id="compareGo">Compare side by side</button>
+  <button type="button" id="compareClear">Clear</button>
+</div>
+
+<div class="drawer-backdrop" id="drawerBackdrop" hidden></div>
+<aside class="drawer" id="drawer" role="dialog" aria-modal="true" aria-labelledby="drawerTitle" hidden>
+  <button type="button" class="drawer-close" id="drawerClose" aria-label="Close deal detail">×</button>
+  <div id="drawerContent"></div>
+</aside>
+
+<footer class="foot">
+  <p>DEALGRID is an independent finder. It is not affiliated with any store named here. Prices were read from each store's own pages on 28 November 2026 and can change or sell out — always check the store page before buying.</p>
+  <p>Stores opened and read with no verifiable deal: <span id="zeroStores"></span></p>
+  <p class="foot-meta">Built offline-first: no network requests, no fonts, no remote images. All charts and art are hand-drawn SVG.</p>
 </footer>
-<script type="module" src="main.js"></script>
+
+<nav class="bottomnav" aria-label="Quick navigation">
+  <a href="#deals">Deals</a><a href="#charts">Charts</a><a href="#method">Method</a><a href="#rejected">Rejected</a>
+</nav>
+
+<script src="data.js"></script>
+<script src="app.js"></script>
 </body>
 </html>
